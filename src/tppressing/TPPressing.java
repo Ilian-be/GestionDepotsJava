@@ -46,7 +46,7 @@ public class TPPressing {
             System.out.println("5 : Afficher l'etablissement");
             System.out.println("0 ; Quitter");
             System.out.println("Votre choix : ");
-            choix=sc.nextInt();
+            choix=e.lireEntier();
             
             if(choix==1){
                 e.deposer();
@@ -54,7 +54,7 @@ public class TPPressing {
                 e.retirer();
             } else if ( choix == 3){
                 System.out.print("Date (aaaa-mm-jj) : ");
-                LocalDate date = LocalDate.parse(sc.next());
+                LocalDate date = e.lireDate();
                 e.lister(date);
             } else if (choix ==4){
                 System.out.print("Nom du client : ");
@@ -62,9 +62,9 @@ public class TPPressing {
                 System.out.print("Telephone : ");
                 String tel=sc.next();
                 System.out.print("Date de debut(aaaa-mm-jj) : ");
-                LocalDate debut= LocalDate.parse(sc.next());
+                LocalDate debut= e.lireDate();
                 System.out.print("Date de fin (aaaa-mm-jj) : ");
-                LocalDate fin=LocalDate.parse(sc.next());
+                LocalDate fin=e.lireDate();
                 e.lister(nom,tel,debut,fin);
             }else if(choix ==5){
                 e.afficher();

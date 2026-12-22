@@ -17,6 +17,9 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Scanner;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
+
 
 /**
  *
@@ -149,7 +152,7 @@ public class Etablissement {
         int choix=1;
         while(choix!=0){
             System.out.println("Prestation 1 = express, 2 = standard, 3 = intensive, 0 = terminer");
-            choix=sc.nextInt();
+            choix=lireEntier();
             if ( choix < 0 || choix > 3){
                 System.out.println("Choix invalide.");
                 continue;
@@ -165,16 +168,16 @@ public class Etablissement {
                 
                 if (choix==1){
                     System.out.print("Repassage ? (1 = oui, 0 = non) : ");
-                    int rep = sc.nextInt();
+                    int rep = lireEntier();
                     prix= ajouter(c, categorie, rep ==1);
                 } else if (choix==2) {
                     prix = ajouter(c,categorie);
                 }else {
                     System.out.print("Type de tache(1 = sueur, 2 = vin, 3 = graisse, 4 = encre) : ");
-                    int typeTache = sc.nextInt();
+                    int typeTache = lireEntier();
                     while (typeTache <1 || typeTache > 4){
                         System.out.print("Type invalide (1 a 4) :");
-                        typeTache = sc.nextInt();
+                        typeTache = lireEntier();
                     }
                     prix= ajouter(c,categorie, typeTache);
                 }
@@ -327,6 +330,23 @@ public class Etablissement {
               ligne1=br.readLine();             
           }
           br.close();
+      }
+      
+      public int lireEntier(){
+          while(!sc.hasNextInt()){
+              System.out.print("Entrez un nombre : ");
+              sc.next();
+          }
+          return sc.nextInt();
+      }
+      public LocalDate lireDate(){
+          while(true){
+              try {
+                  return LocalDate.parse(sc.next());
+              } catch (DateTimeParseException ex) {
+                  System.out.print("Date invalide (aaaa-mm-jj) : ");
+              }
+          }
       }
         
       
