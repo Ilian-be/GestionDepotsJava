@@ -70,3 +70,25 @@ Le programme utilise également des fichiers texte pour stocker certaines donné
 
 \- Hébergement du projet : GitHub.
 
+
+
+
+
+\## Améliorations réalisées
+
+\- Affichage corrigé lors du retrait d'un dépôt
+
+\- Contrôle du choix, de la catégorie et du type de tache
+
+\- Gestion des nombres et des dates invalides
+
+
+
+\## Comment exécuter
+
+1\. Ouvrir NetBeans, puis File > Open Project.
+
+2\. Sélectionner le dossier du projet.
+
+3\. Appuyer sur F6 pour lancer le programme.
+
