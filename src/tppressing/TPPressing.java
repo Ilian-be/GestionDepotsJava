@@ -44,7 +44,7 @@ public class TPPressing {
             System.out.println("3 : Lister les depots d'un jour");
             System.out.println("4 : Lister les depots d'un client entre deux dates");
             System.out.println("5 : Afficher l'etablissement");
-            System.out.println("0 ; Quitter");
+            System.out.println("0 : Quitter");
             System.out.println("Votre choix : ");
             choix=e.lireEntier();
             
