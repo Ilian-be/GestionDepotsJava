@@ -150,10 +150,17 @@ public class Etablissement {
         while(choix!=0){
             System.out.println("Prestation 1 = express, 2 = standard, 3 = intensive, 0 = terminer");
             choix=sc.nextInt();
+            if ( choix < 0 || choix > 3){
+                System.out.println("Choix invalide.");
+                continue;
+            }
             
             if(choix!=0){
                 System.out.print("Categorie (A,B ou C) : ");
                 char categorie = sc.next().toUpperCase().charAt(0);
+                while(categorie !='A' && categorie !='B' && categorie !='C'){
+                    categorie= sc.next().toUpperCase().charAt(0);
+                }
                 double prix=0;
                 
                 if (choix==1){
@@ -165,6 +172,10 @@ public class Etablissement {
                 }else {
                     System.out.print("Type de tache(1 = sueur, 2 = vin, 3 = graisse, 4 = encre) : ");
                     int typeTache = sc.nextInt();
+                    while (typeTache <1 || typeTache > 4){
+                        System.out.print("Type invalide (1 a 4) :");
+                        typeTache = sc.nextInt();
+                    }
                     prix= ajouter(c,categorie, typeTache);
                 }
                 System.out.println("Prix : "+String.format("%.2f",prix)+ "euros");
