@@ -184,12 +184,18 @@ public class Etablissement {
         if(c==null){
             System.out.println("Client inconnu.");
         }else {
-            for(int i = 0;i< nbreDepots; i++) {
-                if( tabDepots[i].getClient() == c && tabDepots[i].getDateR() == null){
-                    System.out.println(tabDepots[i]);
+            int nbRetires = 0;
+            for(int i =0; i < nbreDepots; i++){
+                if (tabDepots[i].getClient() == c && tabDepots[i].getDateR() == null) {
                     tabDepots[i].retirer();
-                }
+                    System.out.println(tabDepots[i]);
+                    nbRetires++;    
             }
+            }
+            if (nbRetires == 0){
+                System.out.println("Aucun depot a recuperer.");
+            }
+           
         }
     }
     
